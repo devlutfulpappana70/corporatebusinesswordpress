@@ -1,0 +1,132 @@
+.pxl-pricing1 {
+	&.default {
+		@include transition(all 0.3s);
+		&:hover {
+			.pxl-content {
+				background-color: #dae1e3;
+			}
+			.pxl-item-inner {
+				.pxl-item--button {
+					.btn-shape-primary {
+						background-color: #253136;
+						color: $primary_color;
+					}
+				}
+			}
+		}
+	}
+	&.is-popular {
+		@include transition(all 0.3s);
+		.pxl-content {
+			background-color: #dae1e3;
+		}
+		.pxl-item-inner {
+			.pxl-item--button {
+				.btn-shape-primary {
+					background-color: #253136;
+					color: $primary_color;
+				}
+			}
+		}
+	}
+	.pxl-content {
+		padding: 45px 54px 50px 53px;
+		background-color: unset;
+		@include transition(all 0.3s);
+		@media (max-width: 1280px) {
+			padding: 45px 30px 50px 30px;
+		}
+	}
+	.pxl-item--meta {
+		.pxl-item-style {
+			display: flex;
+		    align-items: end;
+		    justify-content: space-between;
+		    border-bottom: 1px solid #9ea0a2;
+		    padding-bottom: 21px;
+		    margin-bottom: 42px;
+		    .pxl-item--price {
+		    	display: flex;
+		    	align-items: flex-start;
+		    	line-height: 1;
+		    	color: #233032;
+		    	.pxl-price {
+		    		font-size: 35px;
+		    		@media (max-width: 767px) {
+		    			font-size: 25px;
+		    		}
+		    	}
+		    	.pxl-item--currency {
+		    		font-size: 60px;
+		    		@media (max-width: 767px) {
+		    			font-size: 50px;
+		    		}
+		    	}
+		    }
+		    .pxl-item--time {
+		    	font-size: 22px;
+		    	color: #233032;
+		    	line-height: 1;
+		    	letter-spacing: 0.35px;
+    			margin-bottom: 7px;
+    			@media (max-width: 1200px) {
+    				font-size: 18px;
+    			}
+		    }
+		}
+	}
+	.pxl-item-inner {
+		@include transition(all 0.3s);
+		.pxl-item--feature {
+			padding-left: 10px;
+			@media (max-width: 1280px) {
+				padding-left: 0;
+			}
+			.pxl-feature-list {
+				margin-bottom: 17px;
+				@media (max-width: 767px) {
+					margin-bottom: 10px;
+				}
+				&:last-child {
+					margin-bottom: 0;
+				}
+				.pxl-feature-text {
+					font-size: 20px;
+					color: #475355;
+					letter-spacing: 0.35px;
+					@media (max-width: 767px) {
+						font-size: 18px;
+					}
+				}
+			}
+		}
+		.pxl-item--button {
+			margin-top: 38px;
+			@include transition(all 0.3s);
+			.btn-shape-primary {
+				display: inline-flex;
+			    align-items: center;
+			    width: 100%;
+			    text-align: center;
+			    justify-content: center;
+			    font-size: 18px;
+			    color: #233032;
+			    line-height: 50px;
+			    border: 1px solid #233032;
+			    @include border-radius(100px);
+			    @include transition(all 0.3s);
+			    letter-spacing: 0.5px;
+			    font-weight: 500;
+			    @media (max-width: 767px) {
+					font-size: 16px;
+				}
+			    i {
+			    	font-size: 23px;
+			    	@media (max-width: 767px) {
+						font-size: 17px;
+					}
+			    }
+			}
+		}
+	}
+}

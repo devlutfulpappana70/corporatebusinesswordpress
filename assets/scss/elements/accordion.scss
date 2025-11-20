@@ -1,0 +1,155 @@
+.pxl-accordion {
+    .pxl-item--title {
+        margin-bottom: 0;
+        cursor: pointer;
+        position: relative;
+    }
+    .pxl-item--content {
+        display: none;
+    }
+    .pxl-icon--plus {
+        font-style: normal;
+    }
+}
+.pxl-accordion1 {
+    &.style1 {
+        .caseicon-angle-arrow-down {
+            position: relative;
+            color: $link_color_hover;
+            font-size: 16px;
+            line-height: 1;
+            right: 0px;
+            font-size: 16px;
+            line-height: 1;
+            height: 16px;
+        }
+        .pxl-icon--plus {
+            left: 0px;
+            height: 14px;
+            width: 14px;
+        }
+        .pxl-content {
+            width: 90%;
+            display: inline-flex;
+            align-items: center;
+        }
+        .pxl-item--title {
+            @include transition(all 250ms linear 0ms);
+            color: $link_color;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            .pxl-title--text {
+                line-height: 1.2;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                -webkit-line-clamp: 1;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                letter-spacing: 0.12px;
+            }
+        }
+
+        .pxl-icon {
+            width: 14px;
+            height: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            i {
+                &:before {
+                    background-color: #616161;
+                }
+                &:after {
+                    background-color: #616161;
+                    opacity: 0;
+                }
+            }
+        }
+
+        .pxl-item--icon {
+            display: none;
+        }
+        .pxl-item--content {
+            font-size: 18px;
+            color: $secondary_color;
+            margin-top: 23px;
+            letter-spacing: 0.84px;
+        }
+        .pxl--item {
+            @include transition(all 250ms linear 0ms);
+            position: relative;
+            z-index: 1;
+            margin-bottom: 33px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #cbcbcb;
+            &:last-child {
+                margin-bottom: 0;
+            }
+            &:before, &:after {
+                @include transition(opacity 250ms linear 0ms);
+                @extend .pxl-spill;
+                opacity: 0;
+            }
+            &:before {
+                z-index: -2;
+            }
+            &:after {
+                z-index: -1;
+            }
+            &.active {
+                .caseicon-angle-arrow-down {
+                    opacity: 1;
+                    color: #fff;
+                    transform: rotateX(-180deg);
+                }
+                .pxl-icon--plus {
+                    &:after {
+                        opacity: 1;
+                    }
+                }
+            }
+            + .pxl--item {
+                margin-top: 0;
+            }
+        }
+    }
+}
+.pxl-accordion-wrap {
+    &.box-style1 {
+        background-color: #fff;
+        overflow: hidden;
+        border-radius: 15px;
+        @include box-shadow(0 10px 60px rgba(#8997BA, 0.15));
+        .pxl-accordion {
+            padding: 35px 32px;
+            @media #{$max-lg} {
+                padding: 30px 24px;
+            }
+        }
+        .pxl-accordion-bottom {
+            padding: 29px 20px;
+            background-color: $secondary_color;
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            .pxl-box--subtitle {
+                margin-bottom: 2px;
+            }
+            .pxl-box--title {
+                font-weight: 700;
+                @extend .ft-theme-default;
+                color: #fff;
+                a {
+                    color: $link_color;
+                    &:hover {
+                        color: $link_color;
+                    }
+                }
+            }
+        }
+    }
+}
